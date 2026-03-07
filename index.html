@@ -8,18 +8,628 @@
   <meta name="CocoaVersion" content="2575.2">
   <style type="text/css">
     p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
   </style>
 </head>
 <body>
 <p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="ja"&gt;</p>
+<p class="p1">&lt;html lang="ja" class="scroll-smooth"&gt;</p>
 <p class="p1">&lt;head&gt;</p>
 <p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;リバース・ユニ&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;reverse | 戦略なき挑戦に、逆転の灯を。&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Google Fonts --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=Montserrat:wght@400;600;800&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tailwind.config = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>theme: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>extend: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>fontFamily: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>sans: ['"Noto Sans JP"', 'sans-serif'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>en: ['"Montserrat"', 'sans-serif'],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>colors: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>navy: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>50: '#f0f4f8',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>100: '#d9e2ec',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>800: '#102a43',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>900: '#0a192f',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>brand: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>blue: '#1d4ed8', // 落ち着いた知的で信頼感のあるブルー</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* カスタムアニメーション */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.fade-in-up {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(20px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: opacity 0.8s ease-out, transform 0.8s ease-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.fade-in-up.visible {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* セクションのパディング調整 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>section { scroll-margin-top: 80px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* トラストパターンの背景 */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bg-grid-pattern {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-size: 30px 30px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
 <p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;こんにちは！Cloudflare Pagesへようこそ&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;これはGitHub経由で公開するテストページです。&lt;/p&gt;</p>
+<p class="p1">&lt;body class="bg-gray-50 text-gray-800 antialiased leading-relaxed tracking-wide"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="fixed w-full bg-white/95 backdrop-blur-md shadow-sm z-50 transition-all duration-300 border-b border-gray-100" id="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center h-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Logo --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex-shrink-0 flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- 太って見えないようウェイトを落とし、字間を広げてシャープに --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#" class="font-en text-2xl font-semibold text-navy-900 tracking-[0.2em] flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;path d="M12 2L2 12l10 10 10-10L12 2z" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;path d="M12 8v8m-4-4h8" stroke="#0a192f" stroke-width="1.5" stroke-linecap="round"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>reverse</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Desktop Nav --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;nav class="hidden md:flex space-x-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#philosophy" class="text-sm font-bold text-gray-600 hover:text-brand-blue transition-colors"&gt;理念&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#service" class="text-sm font-bold text-gray-600 hover:text-brand-blue transition-colors"&gt;プログラム&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#company" class="text-sm font-bold text-gray-600 hover:text-brand-blue transition-colors"&gt;会社概要&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#legal" class="text-sm font-bold text-gray-600 hover:text-brand-blue transition-colors"&gt;コンプライアンス&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Mobile menu button --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="md:hidden flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none p-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Mobile Nav Menu --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="px-4 pt-2 pb-6 space-y-1 sm:px-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#philosophy" class="block px-3 py-3 rounded-md text-base font-bold text-gray-800 hover:bg-gray-50 mobile-link"&gt;理念 - Philosophy&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#service" class="block px-3 py-3 rounded-md text-base font-bold text-gray-800 hover:bg-gray-50 mobile-link"&gt;プログラム - Service&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#company" class="block px-3 py-3 rounded-md text-base font-bold text-gray-800 hover:bg-gray-50 mobile-link"&gt;会社概要 - Company&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#legal" class="block px-3 py-3 rounded-md text-base font-bold text-gray-800 hover:bg-gray-50 mobile-link"&gt;コンプライアンス - Legal&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Hero Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="relative bg-navy-900 text-white pt-32 pb-24 lg:pt-48 lg:pb-36 overflow-hidden bg-grid-pattern"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10 fade-in-up"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-8 leading-tight tracking-tight"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>戦略なき挑戦に、&lt;br class="sm:hidden"&gt;逆転の灯を。</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-xl md:text-2xl font-bold text-blue-300 mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>AIとマーケティングで、個の可能性を社会の主役に反転させる。</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="mt-4 max-w-2xl mx-auto text-base md:text-lg text-gray-300 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>DXコンサルティングの現場で培った知見と最新AI技術を融合。&lt;br class="hidden md:block"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>場当たり的な運用を脱却し、持続可能なビジネスを構築する伴走型アカデミー。</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 代表メッセージ (Philosophy) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="philosophy" class="py-24 bg-white border-b border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-center mb-16 fade-in-up"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-brand-blue font-en font-bold tracking-[0.2em] text-sm uppercase"&gt;Philosophy&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-3xl md:text-4xl font-black text-navy-900 mt-2"&gt;私たちが「reverse」である理由&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-12 h-1 bg-brand-blue mx-auto mt-6"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="space-y-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Point 1 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="fade-in-up"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-4xl font-en font-black text-gray-200"&gt;01&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>戦略なき失敗を、これ以上見たくない</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-gray-600 leading-loose text-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>私はこれまで、DXコンサルタントとして数多くのビジネスの現場に立ち、企業の変革を最前線で支援してきました。しかし、そこで目にしたのは輝かしい成功例ばかりではありません。&lt;br&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>素晴らしい情熱とリソースを持ちながらも、「適当な戦略」や「場当たり的な運用」という暗闇の中で、静かに消えていく挑戦者たちの姿を何度も目にしてきました。莫大なコストと時間をかけた施策が空回りし、本来届くべき人へ価値あるサービスが届かない。このような状況に深い課題感を抱き、これは私が解決すべき使命であると考えるようになりました。&lt;br&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ビジネスとは博打であってはなりません。確かなロジックと、時代を捉える鋭い武器が必要なのです。</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Point 2 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="fade-in-up"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-4xl font-en font-black text-gray-200"&gt;02&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>DXの最前線で見た「個」の革命</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-gray-600 leading-loose text-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>大型のDX案件に携わる中で、一つの確かな確信を得ました。これからは、重厚長大で変化の遅い組織ではなく、最新のAIを自在に使いこなし、圧倒的な機動力を持つ「個人」が主役になる時代です。&lt;br&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>SNS運用とは、いわば「現代における最小単位のDX」です。AIというテクノロジーは、これまで資本力のある大企業しか持てなかった「高度な分析力」と「圧倒的な生産性」を、一気に個人の手へと解放しました。&lt;br&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>しかし、その強力すぎる武器を正しく制御し、勝利への勝ち筋を描ける人はまだ多くありません。戦略なき個人にプロのロジックを導入することこそが、次世代のビジネスを加速させる鍵となります。</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Point 3 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="fade-in-up p-8 bg-navy-50 rounded-xl border border-navy-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-4xl font-en font-black text-brand-blue opacity-20"&gt;03&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>「reverse」に込めた3つの定義</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-gray-700 leading-loose text-lg mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>社名の 「reverse」 には、私たちの理念である3つの定義が込められています。</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ul class="space-y-4 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li class="flex items-start gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;svg class="w-6 h-6 text-brand-blue flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;&lt;strong class="font-en text-navy-900 tracking-wide"&gt;reverse failure:&lt;/strong&gt; 停滞している現状を、鮮やかに好転させる。&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li class="flex items-start gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;svg class="w-6 h-6 text-brand-blue flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;&lt;strong class="font-en text-navy-900 tracking-wide"&gt;reverse logic:&lt;/strong&gt; 常識という名の足かせを外し、逆転の発想で道を切り拓く。&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li class="flex items-start gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;svg class="w-6 h-6 text-brand-blue flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;&lt;strong class="font-en text-navy-900 tracking-wide"&gt;reverse the world:&lt;/strong&gt; 組織に埋もれていた個人の力を、世界を動かす力へと反転させる。&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-navy-900 leading-loose text-lg font-bold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>私たちは、あなたのビジネスに「勝つための設計図」と「AIという名の翼」を授け、敗北のシナリオを成功への物語へと反転させるパートナーです。</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 提供プログラム (Service) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="service" class="py-24 bg-navy-900 text-white bg-grid-pattern"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-center mb-16 fade-in-up"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-blue-300 font-en font-bold tracking-[0.2em] text-sm uppercase"&gt;Service&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-3xl md:text-4xl font-black mt-2"&gt;提供プログラム&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-12 h-1 bg-brand-blue mx-auto mt-6"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Program 1 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white text-gray-900 rounded-xl overflow-hidden shadow-xl transform transition hover:-translate-y-1 duration-300 fade-in-up flex flex-col border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="h-1.5 bg-brand-blue w-full"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-8 md:p-10 flex-grow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="inline-block px-3 py-1 bg-navy-50 text-navy-900 text-xs font-bold rounded mb-4 border border-navy-100"&gt;メインプログラム&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-2xl md:text-3xl font-black text-navy-900 mb-4"&gt;SNSビジネス構築プログラム&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-gray-600 mb-8 font-medium"&gt;12ヶ月伴走型の教育プログラム。ビジネスの土台から収益化までを体系的に習得し、自立した事業基盤を構築します。&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="space-y-4 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-start gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg class="w-6 h-6 text-brand-blue flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-gray-800 font-bold"&gt;個別チャットによるフィードバック&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-start gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg class="w-6 h-6 text-brand-blue flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-gray-800"&gt;体系的な動画講義・解説テキスト&lt;br&gt;&lt;span class="text-sm text-gray-500 font-normal"&gt;（隙間時間でも学べる音声コンテンツ含む）&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-start gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg class="w-6 h-6 text-brand-blue flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-gray-800 font-bold"&gt;独自開発：AI業務効率化プロンプトパッケージ&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-gray-50 p-8 border-t border-gray-100 text-center mt-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-gray-500 text-sm font-bold mb-1"&gt;一括払い&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-4xl font-en font-black text-navy-900"&gt;288,000&lt;span class="text-lg font-sans font-bold ml-1"&gt;円&lt;/span&gt;&lt;span class="text-sm font-normal text-gray-500 ml-2"&gt;(税込)&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Program 2 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-navy-800 text-white rounded-xl overflow-hidden shadow-xl border border-navy-700 transform transition hover:-translate-y-1 duration-300 fade-in-up flex flex-col" style="transition-delay: 100ms;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="h-1.5 bg-gray-500 w-full"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-8 md:p-10 flex-grow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="inline-block px-3 py-1 bg-navy-900 text-gray-300 text-xs font-bold rounded mb-4 border border-navy-700"&gt;継続環境&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-2xl md:text-3xl font-black mb-4"&gt;月額サポート&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-gray-300 mb-8 font-medium"&gt;構築したビジネスを加速させ、最新のトレンドをキャッチし続けるための環境です。&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="space-y-4 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-start gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg class="w-6 h-6 text-blue-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-gray-100"&gt;24時間受付チャット相談&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-start gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg class="w-6 h-6 text-blue-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-gray-100"&gt;個別通話相談&lt;br&gt;&lt;span class="text-sm text-gray-400 font-normal"&gt;（事前予約制・進捗確認フィードバック用）&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-start gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;svg class="w-6 h-6 text-blue-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-gray-100"&gt;コミュニティ＆グループメンタリング&lt;br&gt;&lt;span class="text-sm text-gray-400 font-normal"&gt;（隔週開催の公開コンサル / 事例共有会）&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-navy-900 p-8 border-t border-navy-700 text-center mt-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-gray-400 text-sm font-bold mb-1"&gt;安心の月額更新制（いつでも停止可能）&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-4xl font-en font-black text-white"&gt;24,000&lt;span class="text-lg font-sans font-bold ml-1"&gt;円&lt;/span&gt;&lt;span class="text-sm font-normal text-gray-400 ml-2"&gt;/月(税込)&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- カウンセリング注記 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-12 text-center text-sm text-gray-400 max-w-2xl mx-auto fade-in-up border border-navy-700 bg-navy-800/50 p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>※当プログラムは、事前の無料カウンセリングにて内容と適性を十分にご確認・ご納得いただいた方にのみご案内しております。無理な勧誘や、ミスマッチな状態でのご契約は一切行いません。</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 教育カリキュラム --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="py-24 bg-gray-50 border-b border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-center mb-16 fade-in-up"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-brand-blue font-en font-bold tracking-[0.2em] text-sm uppercase"&gt;Curriculum&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-3xl md:text-4xl font-black text-navy-900 mt-2"&gt;12章のロードマップと成果物&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-gray-600 mt-4 font-bold"&gt;基礎からスケールアップまで、無形ではなく確かな「成果物」を手にしながら体系的に学びます。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 fade-in-up"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Items --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-brand-blue hover:shadow-md transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-9 h-9 rounded bg-navy-50 text-navy-900 font-en font-bold flex items-center justify-center flex-shrink-0 text-sm border border-navy-100"&gt;01&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-bold text-navy-900 text-[15px]"&gt;マインドセットと事業設計&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="pl-[52px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs font-bold text-brand-blue bg-blue-50 inline-block px-3 py-1.5 rounded border border-blue-100"&gt;【成果物】事業ロードマップ策定シート&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-brand-blue hover:shadow-md transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-9 h-9 rounded bg-navy-50 text-navy-900 font-en font-bold flex items-center justify-center flex-shrink-0 text-sm border border-navy-100"&gt;02&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-bold text-navy-900 text-[15px]"&gt;AI活用による市場リサーチ術&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="pl-[52px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs font-bold text-brand-blue bg-blue-50 inline-block px-3 py-1.5 rounded border border-blue-100"&gt;【成果物】競合・市場リサーチレポート&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-brand-blue hover:shadow-md transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-9 h-9 rounded bg-navy-50 text-navy-900 font-en font-bold flex items-center justify-center flex-shrink-0 text-sm border border-navy-100"&gt;03&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-bold text-navy-900 text-[15px]"&gt;コンセプト設計・ブランディング&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="pl-[52px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs font-bold text-brand-blue bg-blue-50 inline-block px-3 py-1.5 rounded border border-blue-100"&gt;【成果物】独自コンセプト定義書&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-brand-blue hover:shadow-md transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-9 h-9 rounded bg-navy-50 text-navy-900 font-en font-bold flex items-center justify-center flex-shrink-0 text-sm border border-navy-100"&gt;04&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-bold text-navy-900 text-[15px]"&gt;SNSアカウント設計と初期運用&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="pl-[52px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs font-bold text-brand-blue bg-blue-50 inline-block px-3 py-1.5 rounded border border-blue-100"&gt;【成果物】アカウント設計図・プロファイル&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-brand-blue hover:shadow-md transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-9 h-9 rounded bg-navy-50 text-navy-900 font-en font-bold flex items-center justify-center flex-shrink-0 text-sm border border-navy-100"&gt;05&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-bold text-navy-900 text-[15px]"&gt;AIライティング・コンテンツ制作&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="pl-[52px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs font-bold text-brand-blue bg-blue-50 inline-block px-3 py-1.5 rounded border border-blue-100"&gt;【成果物】AIコンテンツ生成テンプレート&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-brand-blue hover:shadow-md transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-9 h-9 rounded bg-navy-50 text-navy-900 font-en font-bold flex items-center justify-center flex-shrink-0 text-sm border border-navy-100"&gt;06&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-bold text-navy-900 text-[15px]"&gt;集客とファン化の仕組み構築&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="pl-[52px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs font-bold text-brand-blue bg-blue-50 inline-block px-3 py-1.5 rounded border border-blue-100"&gt;【成果物】集客ファネル設計図&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-brand-blue hover:shadow-md transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-9 h-9 rounded bg-navy-50 text-navy-900 font-en font-bold flex items-center justify-center flex-shrink-0 text-sm border border-navy-100"&gt;07&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-bold text-navy-900 text-[15px]"&gt;商品・サービス開発&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="pl-[52px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs font-bold text-brand-blue bg-blue-50 inline-block px-3 py-1.5 rounded border border-blue-100"&gt;【成果物】バックエンド商品企画書&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-brand-blue hover:shadow-md transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-9 h-9 rounded bg-navy-50 text-navy-900 font-en font-bold flex items-center justify-center flex-shrink-0 text-sm border border-navy-100"&gt;08&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-bold text-navy-900 text-[15px]"&gt;成約率を高めるセールス技術&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="pl-[52px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs font-bold text-brand-blue bg-blue-50 inline-block px-3 py-1.5 rounded border border-blue-100"&gt;【成果物】セールススクリプト&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-brand-blue hover:shadow-md transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-9 h-9 rounded bg-navy-50 text-navy-900 font-en font-bold flex items-center justify-center flex-shrink-0 text-sm border border-navy-100"&gt;09&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-bold text-navy-900 text-[15px]"&gt;LTV最大化とリピート戦略&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="pl-[52px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs font-bold text-brand-blue bg-blue-50 inline-block px-3 py-1.5 rounded border border-blue-100"&gt;【成果物】リピート施策マニュアル&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-brand-blue hover:shadow-md transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-9 h-9 rounded bg-navy-50 text-navy-900 font-en font-bold flex items-center justify-center flex-shrink-0 text-sm border border-navy-100"&gt;10&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-bold text-navy-900 text-[15px]"&gt;外注化・組織化による自動化&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="pl-[52px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs font-bold text-brand-blue bg-blue-50 inline-block px-3 py-1.5 rounded border border-blue-100"&gt;【成果物】業務マニュアル・外注化ガイド&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-brand-blue hover:shadow-md transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-9 h-9 rounded bg-navy-50 text-navy-900 font-en font-bold flex items-center justify-center flex-shrink-0 text-sm border border-navy-100"&gt;11&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-bold text-navy-900 text-[15px]"&gt;リスク管理とリーガルチェック&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="pl-[52px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs font-bold text-brand-blue bg-blue-50 inline-block px-3 py-1.5 rounded border border-blue-100"&gt;【成果物】リスク管理チェックリスト&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:border-brand-blue hover:shadow-md transition-all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center gap-4 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-9 h-9 rounded bg-navy-50 text-navy-900 font-en font-bold flex items-center justify-center flex-shrink-0 text-sm border border-navy-100"&gt;12&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="font-bold text-navy-900 text-[15px]"&gt;スケールアップ戦略&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="pl-[52px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-xs font-bold text-brand-blue bg-blue-50 inline-block px-3 py-1.5 rounded border border-blue-100"&gt;【成果物】事業拡大計画書&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- 会社概要 &amp; 特定商取引法 (Compliance) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="company" class="py-24 bg-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 会社概要 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mb-20 fade-in-up"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-center mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl font-black text-navy-900"&gt;会社概要&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-12 h-1 bg-brand-blue mx-auto mt-4"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-gray-50 rounded-xl p-8 md:p-12 border border-gray-200 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;dl class="divide-y divide-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;dt class="text-sm font-bold text-gray-500"&gt;名称&lt;/dt&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;dd class="mt-1 text-sm text-navy-900 font-bold sm:mt-0 sm:col-span-2"&gt;reverse合同会社&lt;/dd&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;dt class="text-sm font-bold text-gray-500"&gt;代表者&lt;/dt&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;dd class="mt-1 text-sm text-navy-900 font-bold sm:mt-0 sm:col-span-2"&gt;代表社員 菅谷 和樹&lt;/dd&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;dt class="text-sm font-bold text-gray-500"&gt;設立&lt;/dt&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"&gt;2024年6月10日&lt;/dd&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;dt class="text-sm font-bold text-gray-500"&gt;事業内容&lt;/dt&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"&gt;DXコンサルティング、SNSマーケティング支援、教育事業&lt;/dd&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="py-4 sm:grid sm:grid-cols-3 sm:gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;dt class="text-sm font-bold text-gray-500"&gt;法人番号&lt;/dt&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;a href="https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=4011103014543" target="_blank" rel="noopener noreferrer" class="text-brand-blue hover:underline font-medium flex items-center gap-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>4011103014543</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"&gt;&lt;/path&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/dd&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/dl&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 特定商取引法 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="legal" class="fade-in-up scroll-mt-24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-center mb-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl font-black text-navy-900"&gt;特定商取引法に基づく表記&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="w-12 h-1 bg-brand-blue mx-auto mt-4"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="overflow-hidden border border-gray-200 rounded-xl shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;table class="min-w-full divide-y divide-gray-200 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;tbody class="divide-y divide-gray-200 bg-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;th class="px-6 py-4 bg-gray-50 text-left font-bold text-gray-600 w-1/3 border-r border-gray-100"&gt;販売業者&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td class="px-6 py-4 text-gray-900 font-medium"&gt;reverse合同会社&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;th class="px-6 py-4 bg-gray-50 text-left font-bold text-gray-600 border-r border-gray-100"&gt;運営責任者&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td class="px-6 py-4 text-gray-900"&gt;菅谷 和樹&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;th class="px-6 py-4 bg-gray-50 text-left font-bold text-gray-600 border-r border-gray-100"&gt;所在地&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td class="px-6 py-4 text-gray-900"&gt;〒160-0023 東京都新宿区西新宿3-3-13 西新宿水間ビル6階&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;th class="px-6 py-4 bg-gray-50 text-left font-bold text-gray-600 border-r border-gray-100"&gt;電話番号&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td class="px-6 py-4 text-gray-900 font-medium"&gt;080-4660-0404&lt;br&gt;&lt;span class="text-xs text-gray-500 font-normal"&gt;（受付時間：平日10:00〜18:00）&lt;/span&gt;&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;th class="px-6 py-4 bg-gray-50 text-left font-bold text-gray-600 border-r border-gray-100"&gt;メールアドレス&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td class="px-6 py-4 text-gray-900 font-medium"&gt;reverse2406@gmail.com&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;th class="px-6 py-4 bg-gray-50 text-left font-bold text-gray-600 border-r border-gray-100"&gt;支払方法&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td class="px-6 py-4 text-gray-900"&gt;クレジットカード決済（UNIVA Pay等）、銀行振込&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;th class="px-6 py-4 bg-gray-50 text-left font-bold text-gray-600 border-r border-gray-100"&gt;必要料金&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td class="px-6 py-4 text-gray-900"&gt;銀行振込手数料、インターネット接続料金、その他通信料&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;th class="px-6 py-4 bg-gray-50 text-left font-bold text-gray-600 border-r border-gray-100"&gt;代金の支払時期&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td class="px-6 py-4 text-gray-900"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;ul class="list-disc list-inside space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;li&gt;SNSビジネス構築プログラム：お申し込み時の一括払い&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;li&gt;月額サポート：初回申込時、および翌月以降の毎月同日&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;th class="px-6 py-4 bg-gray-50 text-left font-bold text-gray-600 border-r border-gray-100"&gt;役務の提供時期&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td class="px-6 py-4 text-navy-900 font-bold bg-navy-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>代金決済完了後、24時間以内に事務局よりメールまたはチャット（LINE等）にて初回面談の予約調整のご案内を送付いたします。</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;th class="px-6 py-4 bg-gray-50 text-left font-bold text-gray-600 border-r border-gray-100"&gt;返品・返金&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td class="px-6 py-4 text-gray-900 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>本サービスは、お客様一人ひとりに合わせた個別戦略の設計および教育プログラムという性質上、提供開始後のお客様都合による返品・返金は原則としてお受けしておりません。&lt;br&gt;そのため、ご契約前に事前の無料カウンセリングを実施し、サービス内容と適性を十分にご確認・ご納得いただいた上でのお申し込みをお願いしております。</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;th class="px-6 py-4 bg-gray-50 text-left font-bold text-gray-600 border-r border-gray-100"&gt;解約・退会&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;td class="px-6 py-4 text-gray-900 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>月額サポートの解約は、次回決済日の3日前までに所定の退会フォームまたはメールにてご申請ください。翌月以降の決済を停止いたします。</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/td&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- プライバシーポリシー &amp; 反社宣言 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="py-16 bg-navy-50 border-t border-navy-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 fade-in-up"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- プライバシーポリシー --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-lg font-bold text-navy-900 mb-4 border-l-4 border-brand-blue pl-3"&gt;プライバシーポリシー（個人情報保護方針）&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg text-xs text-gray-600 space-y-3 leading-relaxed border border-gray-200 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;reverse合同会社（以下、「当社」という。）は、ユーザーの個人情報について以下のとおりプライバシーポリシー（以下、「本ポリシー」という。）を定めます。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="font-bold mt-2 text-gray-800"&gt;1. 個人情報の取得&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;当社は、ユーザーが利用登録をする際に氏名、生年月日、住所、電話番号、メールアドレス、銀行口座番号、クレジットカード番号などの個人情報をお尋ねすることがあります。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="font-bold mt-2 text-gray-800"&gt;2. 個人情報の利用目的&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;当社が個人情報を収集・利用する目的は、以下のとおりです。&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>・当社サービスの提供・運営のため&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>・ユーザーからのお問い合わせに回答するため（本人確認を行うことを含む）&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>・メンテナンス、重要なお知らせなど必要に応じたご連絡のため&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="font-bold mt-2 text-gray-800"&gt;3. 個人情報の第三者提供&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;当社は、次に掲げる場合を除いて、あらかじめユーザーの同意を得ることなく、第三者に個人情報を提供することはありません。ただし、個人情報保護法その他の法令で認められる場合を除きます。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- 反社会的勢力排除宣言 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-lg font-bold text-navy-900 mb-4 border-l-4 border-brand-blue pl-3"&gt;反社会的勢力に対する基本方針&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-lg text-xs text-gray-600 space-y-3 leading-relaxed border border-gray-200 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;当社は、社会の秩序や安全に脅威を与え、健全な経済・社会の発展を妨げる反社会的勢力との関係を遮断するため、以下のとおり基本方針を定めます。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;span class="font-bold text-gray-800"&gt;1. 組織としての対応&lt;/span&gt;&lt;br&gt;反社会的勢力に対しては、経営トップ以下、組織全体として対応し、対応する従業員の安全を確保します。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;span class="font-bold text-gray-800"&gt;2. 外部専門機関との連携&lt;/span&gt;&lt;br&gt;平素から、警察、暴力追放運動推進センター、弁護士等の外部の専門機関と緊密な連携関係を構築します。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;span class="font-bold text-gray-800"&gt;3. 取引を含めた一切の関係遮断&lt;/span&gt;&lt;br&gt;反社会的勢力とは、取引関係を含めて、一切の関係を持ちません。また、反社会的勢力による不当要求は拒絶します。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;span class="font-bold text-gray-800"&gt;4. 有事における民事と刑事の法的対応&lt;/span&gt;&lt;br&gt;反社会的勢力による不当要求に対しては、民事と刑事の両面から法的対応を行います。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;span class="font-bold text-gray-800"&gt;5. 裏取引や資金提供の禁止&lt;/span&gt;&lt;br&gt;反社会的勢力に対する裏取引や資金提供は絶対に行いません。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Footer --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer class="bg-navy-900 text-gray-400 py-12 border-t border-navy-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6 z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-3 opacity-80"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path d="M12 2L2 12l10 10 10-10L12 2z" stroke="#1d4ed8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="font-en font-semibold text-xl text-white tracking-[0.2em]"&gt;reverse&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-sm tracking-wide"&gt;&amp;copy; 2026 reverse LLC. All rights reserved.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- JavaScript for Interactions --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 1. Mobile Menu Toggle</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const btn = document.getElementById('mobile-menu-btn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const menu = document.getElementById('mobile-menu');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const iconPath = document.getElementById('menu-icon-path');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const mobileLinks = document.querySelectorAll('.mobile-link');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const toggleMenu = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>menu.classList.toggle('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (menu.classList.contains('hidden')) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>iconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16'); // Hamburger</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>iconPath.setAttribute('d', 'M6 18L18 6M6 6l12 12'); // Close X</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.addEventListener('click', toggleMenu);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Close mobile menu when a link is clicked</p>
+<p class="p1"><span class="Apple-converted-space">            </span>mobileLinks.forEach(link =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>link.addEventListener('click', toggleMenu);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 2. Scroll Animation (Intersection Observer)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const observerOptions = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>root: null,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>rootMargin: '0px',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>threshold: 0.15</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const observer = new IntersectionObserver((entries, observer) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>entries.forEach(entry =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (entry.isIntersecting) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>entry.target.classList.add('visible');</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>observer.unobserve(entry.target); // 一度発火したら監視解除</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, observerOptions);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.fade-in-up').forEach(element =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>observer.observe(element);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 3. Header Styling on Scroll</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const header = document.getElementById('header');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>window.addEventListener('scroll', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (window.scrollY &gt; 20) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>header.classList.add('shadow-md');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>header.classList.remove('shadow-sm');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>header.classList.add('shadow-sm');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>header.classList.remove('shadow-md');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
 <p class="p1">&lt;/body&gt;</p>
 <p class="p1">&lt;/html&gt;</p>
 </body>
